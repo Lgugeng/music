@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3A3A;
+  }
+
+  /* Input autofill styling */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF;
+    -webkit-box-shadow: 0 0 0px 1000px #1E1E1E inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-primary text-white rounded-full font-medium
+           hover:bg-accent-primary-hover hover:scale-105
+           active:scale-95 transition-all duration-200
+           shadow-button;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-hover text-white rounded-full font-medium
+           hover:bg-bg-divider hover:scale-105
+           active:scale-95 transition-all duration-200;
+  }
+
+  .btn-icon {
+    @apply w-8 h-8 rounded-full flex items-center justify-center
+           text-accent-muted hover:text-white hover:bg-bg-hover
+           active:scale-95 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full h-12 px-4 rounded-lg bg-bg-hover border border-bg-divider
+           text-white placeholder:text-text-muted
+           focus:border-accent-primary focus:outline-none
+           transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-bg-card rounded-xl p-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

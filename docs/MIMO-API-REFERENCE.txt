@@ -1,0 +1,13 @@
+
+MiMo-V2.5-Pro、MiMo-V2.5、MiMo-V2.5-TTS-VoiceClone、MiMo-V2.5-TTS-VoiceDesign、MiMo-V2.5-TTS、MiMo-V2-Pro、MiMo-V2-Omni、MiMo-V2-TTS
+
+
+兼容 OpenAI 接口协议：
+https://token-plan-cn.xiaomimimo.com/v1
+兼容 Anthropic 接口协议：
+https://token-plan-cn.xiaomimimo.com/anthropic
+
+
+语音
+参考地址：https://platform.xiaomimimo.com/docs/zh-CN/usage-guide/speech-synthesis-v2.5
+

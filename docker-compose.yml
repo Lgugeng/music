@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  claudio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cladio-ai-radio
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - MIMO_API_KEY=${MIMO_API_KEY}
+      - MIMO_LLM_URL=${MIMO_LLM_URL:-https://token-plan-cn.xiaomimimo.com/v1/chat/completions}
+      - MIMO_LLM_MODEL=${MIMO_LLM_MODEL:-mimo-v2.5}
+    volumes:
+      - cladio-data:/app/server/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  cladio-data:
